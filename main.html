@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GreenRoots NGO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #0d2318;
+      color: #f0ebe2;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 3rem;
+      border-bottom: 0.5px solid rgba(255,255,255,0.08);
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #52c48a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #52c48a;
+      display: inline-block;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(240,235,226,0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: #52c48a; }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 540px;
+    }
+
+    .hero-left {
+      padding: 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.4rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #52c48a;
+      background: rgba(82,196,138,0.1);
+      border: 0.5px solid rgba(82,196,138,0.3);
+      border-radius: 100px;
+      padding: 5px 14px;
+      width: fit-content;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: #f0ebe2;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: #52c48a;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: rgba(240,235,226,0.6);
+      max-width: 38ch;
+    }
+
+    /* ── BUTTON ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.9rem 2.2rem;
+      border-radius: 100px;
+      background: #52c48a;
+      color: #0d2318;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      width: fit-content;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn:hover { background: #6dd9a0; transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-arrow {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(13,35,24,0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    /* ── HERO IMAGE ── */
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      min-height: 400px;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.72) saturate(0.8);
+    }
+
+    .img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, #0d2318 0%, transparent 35%);
+    }
+
+    /* ── STATS CARD ── */
+    .stats-card {
+      position: absolute;
+      bottom: 1.8rem;
+      right: 1.8rem;
+      background: rgba(13,35,24,0.85);
+      border: 0.5px solid rgba(82,196,138,0.2);
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      gap: 1.6rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .stat { text-align: center; }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #52c48a;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(240,235,226,0.45);
+      margin-top: 4px;
+    }
+
+    .stat-divider {
+      width: 0.5px;
+      background: rgba(255,255,255,0.12);
+      align-self: stretch;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      padding: 3.5rem 3rem;
+      border-top: 0.5px solid rgba(255,255,255,0.07);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-label {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(240,235,226,0.3);
+      padding-top: 4px;
+    }
+
+    .about-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .about h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: #f0ebe2;
+    }
+
+    .about p {
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: rgba(240,235,226,0.55);
+      margin-bottom: 1.2rem;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: #52c48a;
+      border: 0.5px solid rgba(82,196,138,0.35);
+      border-radius: 100px;
+      padding: 5px 14px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 0.5px solid rgba(255,255,255,0.07);
+      padding: 1.4rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      font-weight: 300;
+      color: rgba(240,235,226,0.3);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(240,235,226,0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: #52c48a; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 3rem 1.5rem; }
+      .hero-right { min-height: 280px; }
+      .about { grid-template-columns: 1fr; gap: 1.5rem; padding: 3rem 1.5rem; }
+      .about-label { writing-mode: horizontal-tb; }
+      .about-body { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 0.8rem; text-align: center; padding: 1.2rem 1.5rem; }
+      .stats-card { right: 1rem; bottom: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">
+      <span class="logo-dot"></span>
+      GreenRoots
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">About</a></li>
+      <li><a href="#">Programs</a></li>
+      <li><a href="#">Impact</a></li>
+      <li><a href="#">Donate</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <span class="tag">Environmental NGO · Est. 2010</span>
+
+      <h1>Rooted in Nature,<br><em>Restoring the World</em></h1>
+
+      <p class="subtitle">
+        We protect forests, revive ecosystems, and empower communities
+        to live in harmony with the natural world — one tree at a time.
+      </p>
+
+      <button class="btn">
+        Join Our Mission
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+
+    <!-- IMAGE -->
+    <div class="hero-right">
+      <img
+        src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=900&auto=format&fit=crop&q=80"
+        alt="Dense sunlit forest canopy"
+      />
+      <div class="img-overlay"></div>
+
+      <!-- STATS CARD -->
+      <div class="stats-card">
+        <div class="stat">
+          <div class="stat-number">2.4M</div>
+          <div class="stat-label">Trees Planted</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-number">32</div>
+          <div class="stat-label">Countries</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-number">15K</div>
+          <div class="stat-label">Volunteers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <span class="about-label">About Us</span>
+    <div class="about-body">
+      <h2>We believe the Earth deserves better care</h2>
+      <div>
+        <p>
+          GreenRoots is a grassroots environmental organization dedicated to
+          protecting the world's forests and restoring critical ecosystems.
+          Since 2010, we've worked alongside indigenous communities, local
+          governments, and passionate volunteers across the globe.
+        </p>
+        <div class="pills">
+          <span class="pill">Reforestation</span>
+          <span class="pill">Wildlife</span>
+          <span class="pill">Education</span>
+          <span class="pill">Policy</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-copy">© 2026 GreenRoots NGO. All rights reserved.</span>
+    <ul class="footer-links">
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Mumbai, India</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>
